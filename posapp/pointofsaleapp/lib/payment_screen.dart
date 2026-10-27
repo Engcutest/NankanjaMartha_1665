@@ -13,23 +13,36 @@ class PaymentScreen extends StatefulWidget {
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
-  int _selected = 0;
-  final _options = [
-    (icon: Icons.money, title: 'Cash', sub: ''),
-    (icon: Icons.credit_card, title: 'Credit / Debit Card', sub: ''),
-    (icon: Icons.phone_iphone, title: 'Mobile Money', sub: 'MTN / Airtel'),
-    (icon: Icons.account_balance, title: 'Bank Transfer', sub: ''),
+  late String _selected;
+  static const _options = [
+    (method: 'Cash', icon: Icons.money, title: 'Cash', sub: ''),
+    (
+      method: 'Card',
+      icon: Icons.credit_card,
+      title: 'Credit / Debit Card',
+      sub: '',
+    ),
+    (
+      method: 'Mobile Money',
+      icon: Icons.phone_iphone,
+      title: 'Mobile Money',
+      sub: 'MTN / Airtel',
+    ),
+    (
+      method: 'Bank Transfer',
+      icon: Icons.account_balance,
+      title: 'Bank Transfer',
+      sub: '',
+    ),
   ];
 
   @override
   void initState() {
     super.initState();
-    _selected = switch (widget.paymentMethod) {
-      'Card' => 1,
-      'Mobile Money' => 2,
-      'Bank Transfer' => 3,
-      _ => 0,
-    };
+    final store = Store.instance;
+    _selected = store.isPaymentMethodEnabled(widget.paymentMethod)
+        ? widget.paymentMethod
+        : 'Cash';
   }
 
   @override
@@ -54,45 +67,56 @@ class _PaymentScreenState extends State<PaymentScreen> {
               style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 24),
-            RadioGroup<int>(
+            RadioGroup<String>(
               groupValue: _selected,
               onChanged: (value) {
                 if (value != null) setState(() => _selected = value);
               },
               child: Column(
-                children: List.generate(_options.length, (i) {
-                  final option = _options[i];
-                  return Card(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      side: BorderSide(
-                        color: _selected == i
-                            ? AppColors.primary
-                            : Colors.grey.shade200,
-                      ),
-                    ),
-                    child: RadioListTile<int>(
-                      value: i,
-                      secondary: Icon(option.icon, color: AppColors.primary),
-                      title: Text(option.title),
-                      subtitle: option.sub.isEmpty ? null : Text(option.sub),
-                      controlAffinity: ListTileControlAffinity.trailing,
-                    ),
-                  );
-                }),
+                children: _options
+                    .where(
+                      (option) => store.isPaymentMethodEnabled(option.method),
+                    )
+                    .map((option) {
+                      return Card(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: BorderSide(
+                            color: _selected == option.method
+                                ? AppColors.primary
+                                : Colors.grey.shade200,
+                          ),
+                        ),
+                        child: RadioListTile<String>(
+                          value: option.method,
+                          secondary: Icon(
+                            option.icon,
+                            color: AppColors.primary,
+                          ),
+                          title: Text(option.title),
+                          subtitle: option.sub.isEmpty
+                              ? null
+                              : Text(option.sub),
+                          controlAffinity: ListTileControlAffinity.trailing,
+                        ),
+                      );
+                    })
+                    .toList(),
               ),
             ),
             const Spacer(),
             ElevatedButton(
               onPressed: () {
-                final method = switch (_selected) {
-                  1 => 'Card',
-                  2 => 'Mobile Money',
-                  3 => 'Bank Transfer',
-                  _ => 'Cash',
-                };
-                if (!store.completeSale(paymentMethod: method)) {
+                if (!store.isPaymentMethodEnabled(_selected)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Select an available payment method.'),
+                    ),
+                  );
+                  return;
+                }
+                if (!store.completeSale(paymentMethod: _selected)) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text(

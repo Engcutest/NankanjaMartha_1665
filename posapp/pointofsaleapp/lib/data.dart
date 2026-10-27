@@ -8,6 +8,12 @@ class Store extends ChangeNotifier {
 
   String businessName = 'My Store';
   String businessType = 'Retail Store';
+  String userName = '';
+  final Set<String> _enabledPaymentMethods = {
+    'Card',
+    'Mobile Money',
+    'Bank Transfer',
+  };
 
   final List<Product> products = [
     Product(
@@ -115,6 +121,20 @@ class Store extends ChangeNotifier {
     businessName = name;
     businessType = type;
     notifyListeners();
+  }
+
+  bool isPaymentMethodEnabled(String method) =>
+      method == 'Cash' || _enabledPaymentMethods.contains(method);
+
+  bool togglePaymentMethod(String method) {
+    final enabled = _enabledPaymentMethods.contains(method);
+    if (enabled) {
+      _enabledPaymentMethods.remove(method);
+    } else {
+      _enabledPaymentMethods.add(method);
+    }
+    notifyListeners();
+    return !enabled;
   }
 
   bool completeSale({required String paymentMethod}) {

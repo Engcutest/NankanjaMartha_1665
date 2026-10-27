@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
 
+import 'data.dart';
 import 'theme.dart';
 import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final _nameController = TextEditingController();
   bool _obscure = true;
   bool _remember = false;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +36,15 @@ class _LoginScreenState extends State<LoginScreen> {
               style: TextStyle(color: AppColors.textGrey),
             ),
             const SizedBox(height: 20),
+            TextField(
+              controller: _nameController,
+              textCapitalization: TextCapitalization.words,
+              decoration: const InputDecoration(
+                labelText: 'Name',
+                prefixIcon: Icon(Icons.badge_outlined),
+              ),
+            ),
+            const SizedBox(height: 16),
             const TextField(
               decoration: InputDecoration(
                 labelText: 'Email or Phone',
@@ -64,10 +82,13 @@ class _LoginScreenState extends State<LoginScreen> {
               ],
             ),
             ElevatedButton(
-              onPressed: () => Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (_) => const HomeScreen()),
-              ),
+              onPressed: () {
+                Store.instance.userName = _nameController.text.trim();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (_) => const HomeScreen()),
+                );
+              },
               child: const Text('Login'),
             ),
             const SizedBox(height: 20),

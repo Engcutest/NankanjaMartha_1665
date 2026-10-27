@@ -164,36 +164,42 @@ class _CreateSaleScreenState extends State<CreateSaleScreen> {
                       ),
                       const SizedBox(height: 8),
                       Row(
-                        children: _methods.map((m) {
-                          final sel = m == _method;
-                          final icon = m == 'Cash'
-                              ? Icons.money
-                              : m == 'Card'
-                              ? Icons.credit_card
-                              : Icons.phone_iphone;
-                          return Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: ChoiceChip(
-                                avatar: Icon(
-                                  icon,
-                                  size: 18,
-                                  color: sel ? Colors.white : AppColors.primary,
+                        children: _methods
+                            .where(store.isPaymentMethodEnabled)
+                            .map((m) {
+                              final sel = m == _method;
+                              final icon = m == 'Cash'
+                                  ? Icons.money
+                                  : m == 'Card'
+                                  ? Icons.credit_card
+                                  : Icons.phone_iphone;
+                              return Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  child: ChoiceChip(
+                                    avatar: Icon(
+                                      icon,
+                                      size: 18,
+                                      color: sel
+                                          ? Colors.white
+                                          : AppColors.primary,
+                                    ),
+                                    label: Text(m),
+                                    selected: sel,
+                                    onSelected: (_) =>
+                                        setState(() => _method = m),
+                                    selectedColor: AppColors.primary,
+                                    labelStyle: TextStyle(
+                                      color: sel
+                                          ? Colors.white
+                                          : AppColors.textDark,
+                                    ),
+                                    backgroundColor: Colors.white,
+                                  ),
                                 ),
-                                label: Text(m),
-                                selected: sel,
-                                onSelected: (_) => setState(() => _method = m),
-                                selectedColor: AppColors.primary,
-                                labelStyle: TextStyle(
-                                  color: sel
-                                      ? Colors.white
-                                      : AppColors.textDark,
-                                ),
-                                backgroundColor: Colors.white,
-                              ),
-                            ),
-                          );
-                        }).toList(),
+                              );
+                            })
+                            .toList(),
                       ),
                       const SizedBox(height: 16),
                       ElevatedButton(

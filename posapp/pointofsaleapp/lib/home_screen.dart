@@ -71,7 +71,9 @@ class _DashboardBody extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Good Morning,',
+                    Store.instance.userName.isEmpty
+                        ? 'Good Morning,'
+                        : 'Good Morning, ${Store.instance.userName}',
                     style: TextStyle(fontSize: 14, color: AppColors.textGrey),
                   ),
                   Text(

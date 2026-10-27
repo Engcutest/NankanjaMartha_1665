@@ -4,6 +4,48 @@ import 'package:pointofsaleapp/data.dart';
 import 'package:pointofsaleapp/main.dart';
 
 void main() {
+  testWidgets('payment settings can remove and restore a payment method', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const PosApp());
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Payment Settings'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Credit / Debit Card'));
+    await tester.pumpAndSettle();
+    expect(find.text('Credit / Debit Card removed'), findsOneWidget);
+    expect(find.text('Removed'), findsOneWidget);
+    expect(Store.instance.isPaymentMethodEnabled('Card'), isFalse);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Credit / Debit Card'));
+    await tester.pumpAndSettle();
+    expect(Store.instance.isPaymentMethodEnabled('Card'), isTrue);
+    expect(find.text('Credit / Debit Card restored'), findsOneWidget);
+    expect(find.text('Available'), findsNWidgets(3));
+  });
+
+  testWidgets('the dashboard welcomes the person by their entered name', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const PosApp());
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, 'Martha Nankanja');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Good Morning, Martha Nankanja'), findsOneWidget);
+  });
+
   testWidgets('a sale moves from products through payment to the dashboard', (
     tester,
   ) async {
