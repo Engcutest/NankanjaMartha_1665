@@ -66,7 +66,7 @@ class _DashboardBody extends StatelessWidget {
           slivers: [
             SliverAppBar(
               floating: true,
-              backgroundColor: AppColors.background,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -229,7 +229,9 @@ class _DashboardBody extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 8),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: AppColors.background,
+                          backgroundColor: Theme.of(context)
+                              .colorScheme
+                              .surface,
                           child: Text(
                             t.emoji,
                             style: const TextStyle(fontSize: 18),
@@ -281,7 +283,7 @@ class _DashboardBody extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.grey.shade200),
             ),

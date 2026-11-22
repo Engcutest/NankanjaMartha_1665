@@ -61,9 +61,11 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     onSelected: (_) => setState(() => _range = range),
                     selectedColor: AppColors.primary,
                     labelStyle: TextStyle(
-                      color: selected ? Colors.white : AppColors.textDark,
+                      color: selected
+                          ? Colors.white
+                          : Theme.of(context).colorScheme.onSurface,
                     ),
-                    backgroundColor: Colors.white,
+                    backgroundColor: Theme.of(context).colorScheme.surface,
                   ),
                 );
               }).toList(),
@@ -72,7 +74,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.grey.shade200),
               ),

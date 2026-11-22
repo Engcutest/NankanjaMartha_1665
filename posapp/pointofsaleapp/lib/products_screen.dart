@@ -75,9 +75,11 @@ class _ProductsScreenState extends State<ProductsScreen> {
                     onSelected: (_) => setState(() => _category = c),
                     selectedColor: AppColors.primary,
                     labelStyle: TextStyle(
-                      color: selected ? Colors.white : AppColors.textDark,
+                      color: selected
+                          ? Colors.white
+                          : Theme.of(context).colorScheme.onSurface,
                     ),
-                    backgroundColor: Colors.white,
+                    backgroundColor: Theme.of(context).colorScheme.surface,
                   ),
                 );
               },

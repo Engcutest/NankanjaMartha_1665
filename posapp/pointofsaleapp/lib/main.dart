@@ -10,11 +10,16 @@ class PosApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'POS Retail Pro',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      home: const SplashScreen(),
+    return ValueListenableBuilder<bool>(
+      valueListenable: AppThemeController.isDarkMode,
+      builder: (context, isDarkMode, _) => MaterialApp(
+        title: 'POS Retail Pro',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
+        home: const SplashScreen(),
+      ),
     );
   }
 }

@@ -71,16 +71,16 @@ class _BusinessProfileScreenState extends State<BusinessProfileScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: Colors.grey.shade300),
             ),
             child: Row(
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   radius: 24,
-                  backgroundColor: AppColors.background,
-                  child: Icon(Icons.add_photo_alternate_outlined),
+                  backgroundColor: Theme.of(context).colorScheme.surface,
+                  child: const Icon(Icons.add_photo_alternate_outlined),
                 ),
                 const Spacer(),
                 TextButton(

@@ -143,8 +143,8 @@ class _CreateSaleScreenState extends State<CreateSaleScreen> {
               ),
               Container(
                 padding: const EdgeInsets.all(20),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                 ),
                 child: SafeArea(
@@ -192,9 +192,13 @@ class _CreateSaleScreenState extends State<CreateSaleScreen> {
                                     labelStyle: TextStyle(
                                       color: sel
                                           ? Colors.white
-                                          : AppColors.textDark,
+                                          : Theme.of(context)
+                                                .colorScheme
+                                                .onSurface,
                                     ),
-                                    backgroundColor: Colors.white,
+                                    backgroundColor: Theme.of(context)
+                                        .colorScheme
+                                        .surface,
                                   ),
                                 ),
                               );

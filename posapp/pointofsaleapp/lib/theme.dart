@@ -7,6 +7,10 @@ class AppColors {
   static const textGrey = Color(0xFF6B7280);
 }
 
+class AppThemeController {
+  static final ValueNotifier<bool> isDarkMode = ValueNotifier(false);
+}
+
 class AppTheme {
   static ThemeData get light {
     return ThemeData(
@@ -41,6 +45,47 @@ class AppTheme {
         ),
         border: _border(),
         enabledBorder: _border(),
+        focusedBorder: _border(AppColors.primary),
+      ),
+    );
+  }
+
+  static ThemeData get dark {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: AppColors.primary,
+      primary: AppColors.primary,
+      brightness: Brightness.dark,
+    );
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: const Color(0xFF080808),
+      colorScheme: colorScheme.copyWith(surface: const Color(0xFF171717)),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Color(0xFF080808),
+        foregroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          minimumSize: const Size.fromHeight(48),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colorScheme.surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
+        border: _border(),
+        enabledBorder: _border(const Color(0xFF3A3A3A)),
         focusedBorder: _border(AppColors.primary),
       ),
     );

@@ -2,8 +2,41 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pointofsaleapp/data.dart';
 import 'package:pointofsaleapp/main.dart';
+import 'package:pointofsaleapp/theme.dart';
 
 void main() {
+  testWidgets('settings options stay on the page and dark mode updates theme', (
+    tester,
+  ) async {
+    AppThemeController.isDarkMode.value = false;
+    addTearDown(() => AppThemeController.isDarkMode.value = false);
+
+    await tester.pumpWidget(const PosApp());
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Inventory Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Inventory'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('App Preferences'));
+    await tester.tap(find.text('App Preferences'));
+    await tester.pumpAndSettle();
+    expect(find.text('Settings'), findsOneWidget);
+    await tester.tap(find.text('Dark mode'));
+    await tester.pumpAndSettle();
+
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.themeMode, ThemeMode.dark);
+    expect(app.darkTheme?.scaffoldBackgroundColor, const Color(0xFF080808));
+  });
+
   testWidgets('payment settings can remove and restore a payment method', (
     tester,
   ) async {
