@@ -1,10 +1,53 @@
 import 'package:flutter/material.dart';
 
+import 'auth_api.dart';
+import 'data.dart';
+import 'home_screen.dart';
 import 'theme.dart';
 import 'login_screen.dart';
 
-class SplashScreen extends StatelessWidget {
-  const SplashScreen({super.key});
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key, this.authGateway});
+
+  final AuthGateway? authGateway;
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  bool _isRestoring = true;
+  String? _restoreMessage;
+
+  AuthGateway get _authGateway => widget.authGateway ?? AuthApi.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _restoreSession();
+  }
+
+  Future<void> _restoreSession() async {
+    try {
+      final user = await _authGateway.restoreSession();
+      if (!mounted) return;
+      if (user != null) {
+        Store.instance.userName = user.name;
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => const HomeScreen()),
+        );
+      }
+    } on AuthException catch (error) {
+      if (mounted) setState(() => _restoreMessage = error.message);
+    } on Exception catch (error) {
+      if (mounted) {
+        setState(() => _restoreMessage = 'Could not restore sign-in: $error');
+      }
+    } finally {
+      if (mounted) setState(() => _isRestoring = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,14 +82,36 @@ class SplashScreen extends StatelessWidget {
                 style: TextStyle(color: AppColors.textGrey),
               ),
               const Spacer(flex: 3),
+              if (_restoreMessage != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    _restoreMessage!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const LoginScreen()),
-                  ),
-                  child: const Text('Get Started'),
+                  onPressed: _isRestoring
+                      ? null
+                      : () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                LoginScreen(authGateway: widget.authGateway),
+                          ),
+                        ),
+                  child: _isRestoring
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text('Get Started'),
                 ),
               ),
               const SizedBox(height: 12),

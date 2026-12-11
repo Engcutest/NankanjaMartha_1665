@@ -1,17 +1,16 @@
-# pointofsaleapp
+# POS Retail Pro
 
-A new Flutter project.
+Flutter point-of-sale app for Android and iOS, backed by a PostgreSQL REST API.
 
-## Getting Started
+## Run the backend
 
-This project is a starting point for a Flutter application.
+Follow [backend/README.md](./backend/README.md) to start the FastAPI/PostgreSQL stack and configure the API URL for an Android emulator, iOS Simulator, or physical device.
 
-A few resources to get you started if this is your first Flutter project:
+## Run the app
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```powershell
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+New users create an account with their name, email, password, and confirmation. Returning users sign in with name, email, and password. Three invalid sign-in attempts lock the account for 15 minutes.

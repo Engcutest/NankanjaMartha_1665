@@ -163,7 +163,9 @@ class _CreateSaleScreenState extends State<CreateSaleScreen> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Row(
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
                         children: _methods
                             .where(store.isPaymentMethodEnabled)
                             .map((m) {
@@ -173,34 +175,24 @@ class _CreateSaleScreenState extends State<CreateSaleScreen> {
                                   : m == 'Card'
                                   ? Icons.credit_card
                                   : Icons.phone_iphone;
-                              return Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(right: 8),
-                                  child: ChoiceChip(
-                                    avatar: Icon(
-                                      icon,
-                                      size: 18,
-                                      color: sel
-                                          ? Colors.white
-                                          : AppColors.primary,
-                                    ),
-                                    label: Text(m),
-                                    selected: sel,
-                                    onSelected: (_) =>
-                                        setState(() => _method = m),
-                                    selectedColor: AppColors.primary,
-                                    labelStyle: TextStyle(
-                                      color: sel
-                                          ? Colors.white
-                                          : Theme.of(context)
-                                                .colorScheme
-                                                .onSurface,
-                                    ),
-                                    backgroundColor: Theme.of(context)
-                                        .colorScheme
-                                        .surface,
-                                  ),
+                              return ChoiceChip(
+                                avatar: Icon(
+                                  icon,
+                                  size: 18,
+                                  color: sel ? Colors.white : AppColors.primary,
                                 ),
+                                label: Text(m),
+                                selected: sel,
+                                onSelected: (_) => setState(() => _method = m),
+                                selectedColor: AppColors.primary,
+                                labelStyle: TextStyle(
+                                  color: sel
+                                      ? Colors.white
+                                      : Theme.of(context).colorScheme.onSurface,
+                                ),
+                                backgroundColor: Theme.of(context)
+                                    .colorScheme
+                                    .surface,
                               );
                             })
                             .toList(),

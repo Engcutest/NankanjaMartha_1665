@@ -3,6 +3,10 @@
 *.log
 *.pyc
 *.swp
+.env
+backend/.env
+.venv/
+.pytest_cache/
 .DS_Store
 .atom/
 .build/

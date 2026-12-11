@@ -150,57 +150,64 @@ class _DashboardBody extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  GridView.count(
-                    crossAxisCount: 4,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: 8,
-                    children: [
-                      _action(
-                        context,
-                        Icons.add_shopping_cart,
-                        'New Sale',
-                        () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const ProductsScreen(),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final columns = constraints.maxWidth >= 600 ? 4 : 2;
+                      return GridView.count(
+                        crossAxisCount: columns,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        mainAxisSpacing: 8,
+                        crossAxisSpacing: 8,
+                        childAspectRatio: columns == 2 ? 2.4 : 1,
+                        children: [
+                          _action(
+                            context,
+                            Icons.add_shopping_cart,
+                            'New Sale',
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const ProductsScreen(),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      _action(
-                        context,
-                        Icons.inventory_2_outlined,
-                        'Inventory',
-                        () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const InventoryScreen(),
+                          _action(
+                            context,
+                            Icons.inventory_2_outlined,
+                            'Inventory',
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const InventoryScreen(),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      _action(
-                        context,
-                        Icons.group_outlined,
-                        'Customers',
-                        () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const CustomersScreen(),
+                          _action(
+                            context,
+                            Icons.group_outlined,
+                            'Customers',
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const CustomersScreen(),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      _action(
-                        context,
-                        Icons.bar_chart,
-                        'Reports',
-                        () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const ReportsScreen(),
+                          _action(
+                            context,
+                            Icons.bar_chart,
+                            'Reports',
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const ReportsScreen(),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    ],
+                        ],
+                      );
+                    },
                   ),
                   const SizedBox(height: 20),
                   Row(
